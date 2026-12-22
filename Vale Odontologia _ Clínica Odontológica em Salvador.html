@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vale Odontologia | Clínica Odontológica em Salvador</title>
+    <meta name="description" content="Conheça a Vale Odontologia, no Caminho das Árvores, em Salvador. Atendimento em ortodontia, alinhadores transparentes, implantes, harmonização orofacial e outras áreas da odontologia.">
+    <meta name="keywords" content="Dentista em Salvador, Clínica odontológica no Caminho das Árvores, Harmonização orofacial em Salvador, Implantes dentários em Salvador, Ortodontia em Salvador, Alinhadores transparentes em Salvador, Vale Odontologia">
+    <!-- Identidade visual e paleta oficial -->
+    <link rel="stylesheet" href="https://odonttovale.com.br/assets/css/identidade-visual.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#000000',
+                        charcoal: '#242424',
+                        graphite: '#242424',
+                        ash: '#7B797A',
+                        fog: '#E5E5E5',
+                        mist: '#F2F2F2',
+                        offwhite: '#FDFAF3',
+                    },
+                    letterSpacing: {
+                        tighter: '-0.04em',
+                        tight: '-0.025em',
+                        editorial: '0.18em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fontes oficiais Montserrat hospedadas em odonttovale.com.br */
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('https://odonttovale.com.br/assets/fonts/Montserrat-Light.ttf') format('truetype');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('https://odonttovale.com.br/assets/fonts/Montserrat-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('https://odonttovale.com.br/assets/fonts/Montserrat-Italic.ttf') format('truetype');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('https://odonttovale.com.br/assets/fonts/Montserrat-Medium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('https://odonttovale.com.br/assets/fonts/Montserrat-SemiBold.ttf') format('truetype');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('https://odonttovale.com.br/assets/fonts/Montserrat-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Editorial base & custom subtle scroll animations */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FFFFFF;
+            color: #000000;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Watermark oversized editorial text (inspired by reference) */
+        .watermark-text {
+            font-size: clamp(4.5rem, 15vw, 15rem);
+            line-height: 0.85;
+            letter-spacing: -0.045em;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Subtle reveal animation on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Monochrome photography styling with subtle hover recovery */
+        .editorial-photo {
+            filter: grayscale(100%) contrast(1.04);
+            transition: filter 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .editorial-photo {
+            filter: grayscale(20%) contrast(1.06);
+            transform: scale(1.03);
+        }
+
+        /* Custom Accordion transition */
+        .faq-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .faq-item.open .faq-content {
+            grid-template-rows: 1fr;
+        }
+        .faq-inner {
+            overflow: hidden;
+        }
+        .faq-icon {
+            transition: transform 0.35s ease;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        /* Modal / Individual treatment page fade */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: translateY(20px);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.active .modal-panel {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-white text-obsidian selection:bg-obsidian selection:text-white">
+
+    <!-- ==================== FIXED TOP UTILITY & PILL NAVIGATION ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300" id="main-header">
+        <!-- Subtle top contact bar (Desktop) -->
+        <div class="hidden lg:flex items-center justify-between px-8 py-2 text-[11px] tracking-wide text-ash bg-white/85 backdrop-blur-md border-b border-fog/60">
+            <div class="flex items-center gap-5">
+                <a href="https://www.instagram.com/odonttovale/" target="_blank" rel="noopener" class="hover:text-obsidian transition-colors">IG. @odonttovale</a>
+                <span>Salvador — Caminho das Árvores</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="https://wa.me/5571999661374" target="_blank" rel="noopener" class="hover:text-obsidian transition-colors">WhatsApp: (71) 99966-1374</a>
+                <span>Seg a Sáb · Antares Centro de Negócios</span>
+            </div>
+        </div>
+
+        <!-- Primary Navigation Bar with Pill Menu (inspired by reference) -->
+        <nav class="flex items-center justify-between px-5 sm:px-8 lg:px-10 py-3.5 bg-white/80 backdrop-blur-md border-b border-fog/50">
+            <!-- Brand / Official Logo -->
+            <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Vale Odontologia Início">
+                <img src="https://odonttovale.com.br/assets/images/logo/sub-preta.png" alt="Vale Odontologia" class="h-8 sm:h-9 w-auto object-contain">
+            </a>
+
+            <!-- Center Pill Links (Desktop) -->
+            <div class="hidden lg:flex items-center bg-mist/90 border border-fog rounded-full px-2 py-1.5 gap-1">
+                <a href="#inicio" class="px-4 py-1.5 rounded-full text-xs font-medium text-obsidian bg-white shadow-sm transition-all">Início</a>
+                <a href="#sobre" class="px-4 py-1.5 rounded-full text-xs font-medium text-ash hover:text-obsidian transition-colors">Sobre nós</a>
+                <a href="#tratamentos" class="px-4 py-1.5 rounded-full text-xs font-medium text-ash hover:text-obsidian transition-colors">Tratamentos</a>
+                <a href="#equipe" class="px-4 py-1.5 rounded-full text-xs font-medium text-ash hover:text-obsidian transition-colors">Nossa equipe</a>
+                <a href="#estrutura" class="px-4 py-1.5 rounded-full text-xs font-medium text-ash hover:text-obsidian transition-colors">Estrutura</a>
+                <a href="#contato" class="px-4 py-1.5 rounded-full text-xs font-medium text-ash hover:text-obsidian transition-colors">Contato</a>
+            </div>
+
+            <!-- Right CTA & Mobile Menu Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/5571999661374?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20na%20Vale%20Odontologia." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center justify-center rounded-full border border-obsidian bg-obsidian text-white hover:bg-white hover:text-obsidian px-5 py-2.5 text-xs font-medium tracking-wide transition-all duration-300">
+                    Agende sua avaliação
+                </a>
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-fog bg-white text-obsidian">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" d="M4 8h16M4 16h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-fog px-6 py-6 shadow-xl">
+            <div class="flex flex-col gap-4 text-base font-normal">
+                <a href="#inicio" class="mobile-link py-1 border-b border-fog/60">Início</a>
+                <a href="#sobre" class="mobile-link py-1 border-b border-fog/60">Sobre nós</a>
+                <a href="#tratamentos" class="mobile-link py-1 border-b border-fog/60">Tratamentos</a>
+                <a href="#equipe" class="mobile-link py-1 border-b border-fog/60">Nossa equipe</a>
+                <a href="#estrutura" class="mobile-link py-1 border-b border-fog/60">Estrutura</a>
+                <a href="#contato" class="mobile-link py-1 border-b border-fog/60">Contato</a>
+                <a href="https://wa.me/5571999661374?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20na%20Vale%20Odontologia." target="_blank" rel="noopener" class="mt-2 inline-flex items-center justify-center rounded-full bg-obsidian text-white px-6 py-3.5 text-sm font-medium">
+                    Agende sua avaliação
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 3. HOME — SEÇÃO PRINCIPAL (HERO) ==================== -->
+        <section id="inicio" class="relative min-h-[96vh] bg-mist pt-32 lg:pt-40 pb-16 lg:pb-24 px-5 sm:px-8 lg:px-14 flex flex-col justify-between overflow-hidden">
+            <!-- Oversized Watermark Background Text (Editorial motif from reference) -->
+            <div class="watermark-text absolute top-28 lg:top-32 left-1/2 -translate-x-1/2 font-light text-white/90 whitespace-nowrap z-0 tracking-tighter">
+                odontologia
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center my-auto">
+                <!-- Left Editorial Headline -->
+                <div class="lg:col-span-6 reveal active">
+                    <p class="text-[11px] font-medium tracking-editorial uppercase text-ash mb-6">
+                        / Vale Odontologia · Salvador, Bahia /
+                    </p>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight leading-[1.06] text-obsidian mb-7">
+                        O cuidado que transforma a maneira como você sorri.
+                    </h1>
+                    <p class="text-sm sm:text-base text-ash leading-relaxed max-w-lg mb-9">
+                        Odontologia, saúde e estética em harmonia. Tratamentos individualizados que respeitam a sua singularidade, valorizam a naturalidade e priorizam o seu bem-estar.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="https://wa.me/5571999661374?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20na%20Vale%20Odontologia." target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full bg-obsidian text-white hover:bg-graphite px-7 py-3.5 text-xs sm:text-sm font-medium transition-all duration-300">
+                            Agende sua avaliação
+                        </a>
+                        <a href="#tratamentos" class="inline-flex items-center justify-center rounded-full border border-obsidian/25 bg-transparent hover:border-obsidian text-obsidian px-7 py-3.5 text-xs sm:text-sm font-medium transition-all duration-300">
+                            Conheça nossos tratamentos
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Institutional Visual (sem foto inventada da clínica) -->
+                <div class="lg:col-span-6 relative reveal active">
+                    <div class="group relative rounded-[2rem] overflow-hidden bg-obsidian text-white aspect-[4/3] lg:aspect-[5/4] flex flex-col items-center justify-center p-10">
+                        <img src="https://odonttovale.com.br/assets/images/logo/logo%20alt%20branca.png" alt="Vale Odontologia" class="w-48 sm:w-64 lg:w-72 h-auto object-contain opacity-95">
+                    </div>
+                    <!-- Minimalist caption tag -->
+                    <div class="flex items-center justify-between mt-3 px-2 text-[11px] text-ash tracking-wide">
+                        <span>Antares Centro de Negócios · Sala 603</span>
+                        <span>Caminho das Árvores</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3-COLUMN EDITORIAL STRIP (Inspired by reference) ==================== -->
+        <section class="max-w-full grid grid-cols-1 md:grid-cols-3 border-t border-b border-fog">
+            <!-- Panel 1: Editorial CTA -->
+            <a href="#estrutura" class="group relative min-h-[260px] lg:min-h-[300px] overflow-hidden bg-obsidian text-white flex flex-col justify-end p-8 sm:p-10">
+                <div class="relative z-10 flex items-end justify-between gap-4">
+                    <div>
+                        <p class="text-[10px] tracking-editorial uppercase text-white/70 mb-2">/ Nossa Estrutura /</p>
+                        <h3 class="text-2xl font-normal tracking-tight leading-tight">Conforto nos detalhes</h3>
+                    </div>
+                    <span class="w-10 h-10 rounded-full border border-white/50 flex items-center justify-center group-hover:bg-white group-hover:text-obsidian transition-all duration-300 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Panel 2: Editorial Philosophy -->
+            <div class="min-h-[260px] lg:min-h-[300px] bg-white p-8 sm:p-10 flex flex-col justify-between border-y md:border-y-0 md:border-x border-fog">
+                <p class="text-lg sm:text-xl font-normal leading-snug tracking-tight text-obsidian">
+                    “Nosso atendimento começa pela escuta e pela compreensão de cada caso, com planejamento individualizado.”
+                </p>
+                <div class="flex items-center gap-3 mt-6">
+                    <div class="w-10 h-10 rounded-full bg-mist border border-fog flex items-center justify-center p-2">
+                        <img src="https://odonttovale.com.br/assets/images/logo/simbolo.png" alt="Símbolo Vale Odontologia" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-obsidian">Vale Odontologia</p>
+                        <p class="text-[11px] text-ash">Atendimento integrado</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 3: Dark Discipline Counter -->
+            <div class="min-h-[260px] lg:min-h-[300px] bg-obsidian text-white p-8 sm:p-10 flex flex-col justify-between">
+                <p class="text-xs text-white/65 leading-relaxed max-w-xs">
+                    Reunimos diferentes áreas da odontologia em uma equipe multidisciplinar dedicada à saúde, função e estética natural.
+                </p>
+                <div class="mt-6 flex items-baseline gap-4">
+                    <span class="text-5xl lg:text-6xl font-light tracking-tighter">11</span>
+                    <span class="text-xs text-white/70 leading-tight">Áreas de atuação<br>e tratamentos integrados</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. SOBRE NÓS (Dark Editorial Section) ==================== -->
+        <section id="sobre" class="relative bg-obsidian text-white py-24 lg:py-36 px-5 sm:px-8 lg:px-14 overflow-hidden">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start relative z-10">
+                <div class="lg:col-span-5 reveal">
+                    <p class="text-[11px] font-medium tracking-editorial uppercase text-white/50 mb-5">
+                        / Sobre nós /
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight leading-[1.1] mb-8">
+                        Mais do que cuidar de sorrisos, cuidamos de pessoas.
+                    </h2>
+                    <a href="https://wa.me/5571999661374?text=Olá!%20Gostaria%20de%20conhecer%20melhor%20a%20Vale%20Odontologia." target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full border border-white/30 hover:bg-white hover:text-obsidian px-6 py-3 text-xs font-medium transition-all duration-300">
+                        Agende sua avaliação
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 lg:pl-8 space-y-6 text-sm sm:text-base text-white/75 leading-relaxed reveal">
+                    <p class="text-lg sm:text-xl text-white font-light leading-relaxed">
+                        Na Vale Odontologia, acreditamos que cada paciente possui necessidades, expectativas e histórias diferentes.
+                    </p>
+                    <p>
+                        Por isso, nosso atendimento começa pela escuta e pela compreensão de cada caso. Reunimos diferentes áreas da odontologia para oferecer um cuidado integrado, com planejamento individualizado e atenção aos detalhes.
+                    </p>
+                    <p>
+                        Nosso compromisso é proporcionar uma experiência acolhedora, respeitando a saúde, a funcionalidade e a estética natural de cada paciente.
+                    </p>
+
+                    <div class="pt-8 mt-8 border-t border-white/15 flex flex-wrap gap-8 text-xs text-white/70">
+                        <a href="https://wa.me/5571999661374" target="_blank" rel="noopener" class="flex items-center gap-2.5 hover:text-white transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                            (71) 99966-1374
+                        </a>
+                        <a href="https://www.instagram.com/odonttovale/" target="_blank" rel="noopener" class="flex items-center gap-2.5 hover:text-white transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.75" fill="currentColor"/></svg>
+                            @odonttovale
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtle dark watermark echoing the reference -->
+            <div class="watermark-text absolute -bottom-10 left-1/2 -translate-x-1/2 text-white/[0.03] font-light whitespace-nowrap">
+                cuidado integral
+            </div>
+        </section>
+
+        <!-- ==================== 5. TRATAMENTOS ==================== -->
+        <section id="tratamentos" class="py-24 lg:py-32 px-5 sm:px-8 lg:px-14 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16 reveal">
+                    <div class="max-w-2xl">
+                        <p class="text-[11px] font-medium tracking-editorial uppercase text-ash mb-4">/ Tratamentos /</p>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight leading-[1.1] text-obsidian">
+                            Diferentes cuidados. Um olhar integral para você.
+                        </h2>
+                    </div>
+                    <p class="text-sm text-ash max-w-sm leading-relaxed">
+                        Conheça nossas áreas de atuação e descubra as possibilidades de tratamento para sua saúde bucal e estética facial.
+                    </p>
+                </div>
+
+                <!-- Treatments Grid (Populated via JS for individual modal pages) -->
+                <div id="treatments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. NOSSA EQUIPE ==================== -->
+        <section id="equipe" class="py-24 lg:py-32 px-5 sm:px-8 lg:px-14 bg-mist border-t border-fog">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16 reveal">
+                    <div class="max-w-2xl">
+                        <p class="text-[11px] font-medium tracking-editorial uppercase text-ash mb-4">/ Nossa equipe /</p>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight leading-[1.1] text-obsidian">
+                            Diferentes conhecimentos. O mesmo compromisso com você.
+                        </h2>
+                    </div>
+                    <p class="text-sm text-ash max-w-sm leading-relaxed">
+                        Conheça os profissionais da Vale Odontologia, uma equipe multidisciplinar que reúne diferentes áreas de atuação para oferecer um cuidado integrado e individualizado.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12" id="team-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. NOSSA ESTRUTURA ==================== -->
+        <section id="estrutura" class="py-24 lg:py-32 px-5 sm:px-8 lg:px-14 bg-white border-t border-fog">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
+                    <div class="max-w-2xl">
+                        <p class="text-[11px] font-medium tracking-editorial uppercase text-ash mb-4">/ Nossa estrutura /</p>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight leading-[1.1] text-obsidian">
+                            Um espaço onde o cuidado começa nos detalhes.
+                        </h2>
+                    </div>
+                    <p class="text-sm text-ash max-w-sm leading-relaxed">
+                        Cada etapa da sua experiência importa para nós. Conheça o ambiente da Vale Odontologia, pensado para receber você com conforto, atenção e acolhimento.
+                    </p>
+                </div>
+
+                <!-- Grid tipográfico dos espaços (sem imagens externas ou inventadas) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. PERGUNTAS FREQUENTES ==================== -->
+        <section id="faq" class="py-24 lg:py-32 px-5 sm:px-8 lg:px-14 bg-mist border-t border-fog">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-14 reveal">
+                    <p class="text-[11px] font-medium tracking-editorial uppercase text-ash mb-4">/ Perguntas frequentes /</p>
+                    <h2 class="text-3xl sm:text-4xl font-normal tracking-tight text-obsidian">Dúvidas comuns.</h2>
+                </div>
+
+                <div class="divide-y divide-obsidian/15 border-t border-b border-obsidian/15" id="faq-container">
+                    <!-- FAQ items inserted via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. CHAMADA PARA AGENDAMENTO ==================== -->
+        <section class="bg-obsidian text-white py-24 lg:py-32 px-5 sm:px-8 lg:px-14 text-center">
+            <div class="max-w-3xl mx-auto reveal">
+                <p class="text-[11px] font-medium tracking-editorial uppercase text-white/50 mb-5">/ Agendamento /</p>
+                <h2 class="text-3xl sm:text-5xl font-normal tracking-tight leading-tight mb-6">
+                    Seu sorriso merece esse cuidado.
+                </h2>
+                <p class="text-sm sm:text-base text-white/70 leading-relaxed max-w-xl mx-auto mb-10">
+                    Estamos aqui para ouvir você, entender suas necessidades e acompanhar cada etapa do seu tratamento.
+                </p>
+                <a href="https://wa.me/5571999661374?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20na%20Vale%20Odontologia." target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full bg-white text-obsidian hover:bg-fog px-8 py-4 text-xs sm:text-sm font-medium transition-all duration-300">
+                    Agende sua avaliação
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== 10. CONTATO E LOCALIZAÇÃO ==================== -->
+        <section id="contato" class="py-24 lg:py-32 px-5 sm:px-8 lg:px-14 bg-white">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <!-- Contact Info & Hours -->
+                <div class="lg:col-span-5 reveal">
+                    <p class="text-[11px] font-medium tracking-editorial uppercase text-ash mb-4">/ Contato e localização /</p>
+                    <h2 class="text-3xl sm:text-4xl font-normal tracking-tight text-obsidian mb-5">
+                        Estamos esperando por você.
+                    </h2>
+                    <p class="text-sm text-ash leading-relaxed mb-10">
+                        Entre em contato com nossa equipe para esclarecer dúvidas e agendar seu atendimento.
+                    </p>
+
+                    <div class="space-y-8 text-sm">
+                        <div>
+                            <h3 class="text-xs font-medium uppercase tracking-editorial text-ash mb-2">Endereço</h3>
+                            <p class="text-obsidian leading-relaxed">
+                                Antares Centro de Negócios<br>
+                                Rua Alceu Amoroso Lima, 314 — Sala 603<br>
+                                Caminho das Árvores, Salvador — BA<br>
+                                CEP: 41820-770
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xs font-medium uppercase tracking-editorial text-ash mb-3">Horário de funcionamento</h3>
+                            <div class="grid grid-cols-2 gap-y-2 text-xs sm:text-sm border-t border-fog pt-3">
+                                <span class="text-ash">Segunda-feira</span><span class="text-right text-obsidian">09h às 18h</span>
+                                <span class="text-ash">Terça-feira</span><span class="text-right text-obsidian">09h às 18h</span>
+                                <span class="text-ash">Quarta-feira</span><span class="text-right text-obsidian">09h às 18h</span>
+                                <span class="text-ash">Quinta-feira</span><span class="text-right text-obsidian">09h às 19h</span>
+                                <span class="text-ash">Sexta-feira</span><span class="text-right text-obsidian">09h às 19h</span>
+                                <span class="text-ash">Sábado</span><span class="text-right text-obsidian">09h às 12h</span>
+                                <span class="text-ash">Domingo</span><span class="text-right text-obsidian">Fechado</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-4">
+                            <a href="https://wa.me/5571999661374" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full bg-obsidian text-white hover:bg-graphite px-6 py-3 text-xs font-medium transition-all">
+                                Agendar consulta
+                            </a>
+                            <a href="https://share.google/h6LMT0IJkZFzVK4YS" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full border border-obsidian/25 hover:border-obsidian text-obsidian px-6 py-3 text-xs font-medium transition-all">
+                                Como chegar
+                            </a>
+                            <a href="https://www.instagram.com/odonttovale/" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full border border-obsidian/25 hover:border-obsidian text-obsidian px-6 py-3 text-xs font-medium transition-all">
+                                Acompanhe nosso Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Map Container -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="rounded-[2rem] overflow-hidden border border-fog bg-mist aspect-[4/3] lg:aspect-[16/11]">
+                        <iframe 
+                            title="Localização da Vale Odontologia no Google Maps"
+                            src="https://www.google.com/maps?q=Vale+Odontologia+R.+Alceu+Amoroso+Lima,+314+-+Caminho+das+Arvores,+Salvador+-+BA,+41820-770&output=embed"
+                            class="w-full h-full border-0 grayscale contrast-[1.05]"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 11. RODAPÉ ==================== -->
+    <footer class="bg-obsidian text-white pt-20 pb-12 px-5 sm:px-8 lg:px-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+                <!-- Brand -->
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <img src="https://odonttovale.com.br/assets/images/logo/logo%20alt%20branca.png" alt="Vale Odontologia" class="h-10 w-auto object-contain">
+                    </div>
+                    <p class="text-sm text-white/65 leading-relaxed max-w-xs">
+                        Saúde, estética e cuidado em cada sorriso.
+                    </p>
+                    <p class="text-[11px] text-white/45 leading-relaxed">
+                        Responsável Técnico: A confirmar antes da publicação<br>
+                        Registro CRO-BA: Em atualização
+                    </p>
+                </div>
+
+                <!-- Navigation -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-[11px] font-medium uppercase tracking-editorial text-white/45 mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-xs text-white/75">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="hover:text-white transition-colors">Sobre nós</a></li>
+                        <li><a href="#tratamentos" class="hover:text-white transition-colors">Tratamentos</a></li>
+                        <li><a href="#equipe" class="hover:text-white transition-colors">Nossa equipe</a></li>
+                        <li><a href="#estrutura" class="hover:text-white transition-colors">Estrutura</a></li>
+                        <li><a href="#contato" class="hover:text-white transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+
+                <!-- Address & Hours -->
+                <div class="lg:col-span-3 space-y-3 text-xs text-white/70 leading-relaxed">
+                    <h4 class="text-[11px] font-medium uppercase tracking-editorial text-white/45 mb-4">Endereço</h4>
+                    <p>Antares Centro de Negócios<br>Rua Alceu Amoroso Lima, 314 — Sala 603<br>Caminho das Árvores, Salvador — BA<br>CEP: 41820-770</p>
+                    <p class="pt-2 text-white/50">Seg a Qua: 09h–18h · Qui e Sex: 09h–19h<br>Sábado: 09h–12h · Domingo: Fechado</p>
+                </div>
+
+                <!-- Contact & Legal -->
+                <div class="lg:col-span-3 space-y-3 text-xs text-white/75">
+                    <h4 class="text-[11px] font-medium uppercase tracking-editorial text-white/45 mb-4">Contato</h4>
+                    <p><a href="https://wa.me/5571999661374" target="_blank" rel="noopener" class="hover:text-white transition-colors">WhatsApp: (71) 99966-1374</a></p>
+                    <p><a href="https://www.instagram.com/odonttovale/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Instagram: @odonttovale</a></p>
+                    <div class="pt-3">
+                        <button id="open-privacy-btn" class="text-white/55 hover:text-white underline underline-offset-4 transition-colors">
+                            Política de privacidade (LGPD)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/45">
+                <p>© 2026 Vale Odontologia. Todos os direitos reservados.</p>
+                <p>Desenvolvido por <a href="https://creartstudio.com.br" target="_blank" rel="noopener" class="text-white/80 hover:text-white font-medium transition-colors">CREART Studio</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/5571999661374?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20na%20Vale%20Odontologia." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-obsidian text-white border border-white/20 shadow-2xl flex items-center justify-center hover:scale-105 transition-transform duration-300">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 13.97c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.91-1.26-4.81-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+        </svg>
+    </a>
+
+    <!-- ==================== INDIVIDUAL TREATMENT MODAL (Simulates Individual Pages) ==================== -->
+    <div id="treatment-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-panel bg-white text-obsidian rounded-[2rem] max-w-3xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl">
+            <button id="close-treatment-modal" aria-label="Fechar detalhes do tratamento" class="sticky top-5 float-right mr-5 mt-5 z-10 w-10 h-10 rounded-full bg-white border border-fog flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div id="treatment-modal-body" class="p-6 sm:p-10 lg:p-12"></div>
+        </div>
+    </div>
+
+    <!-- ==================== GALLERY LIGHTBOX ==================== -->
+    <div id="lightbox-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true">
+        <button id="close-lightbox" aria-label="Fechar imagem" class="absolute top-6 right-6 w-11 h-11 rounded-full border border-white/30 text-white flex items-center justify-center hover:bg-white hover:text-obsidian transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="modal-panel max-w-5xl w-full text-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto mx-auto rounded-2xl object-contain">
+            <p id="lightbox-caption" class="text-white/75 text-xs tracking-wide mt-4"></p>
+        </div>
+    </div>
+
+    <!-- ==================== LGPD PRIVACY POLICY MODAL ==================== -->
+    <div id="privacy-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+        <div class="modal-panel bg-white text-obsidian rounded-[2rem] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-7 sm:p-10 shadow-2xl relative">
+            <button id="close-privacy-modal" aria-label="Fechar política de privacidade" class="absolute top-6 right-6 w-9 h-9 rounded-full border border-fog flex items-center justify-center hover:bg-obsidian hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <p class="text-[11px] font-medium tracking-editorial uppercase text-ash mb-3">/ LGPD /</p>
+            <h3 class="text-2xl font-normal tracking-tight mb-5">Política de Privacidade</h3>
+            <div class="space-y-4 text-sm text-ash leading-relaxed">
+                <p>A Vale Odontologia respeita a privacidade de seus pacientes e visitantes, tratando dados pessoais em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+                <p>As informações eventualmente compartilhadas por meio de nossos canais de atendimento (como o WhatsApp) são utilizadas exclusivamente para retorno de contato, esclarecimento de dúvidas e agendamento de consultas.</p>
+                <p>Não comercializamos ou compartilhamos dados pessoais com terceiros sem base legal aplicável. Para solicitar informações, atualização ou exclusão de seus dados, entre em contato pelo nosso canal oficial: (71) 99966-1374.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA: TRATAMENTOS (11 Áreas) ====================
+        const treatmentsData = [
+            {
+                id: 'clinica-geral',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/clinica-geral.webp',
+                title: 'Clínica geral',
+                short: 'Prevenção, diagnóstico e cuidados essenciais para a manutenção da saúde bucal em diferentes fases da vida.',
+                whatIs: 'A Clínica Geral é a base do cuidado odontológico. Envolve o acompanhamento periódico, a prevenção e o diagnóstico precoce de alterações bucais para manter dentes e gengivas saudáveis.',
+                indications: ['Consultas de rotina e avaliação preventiva', 'Profilaxia (limpeza profissional)', 'Tratamento de cáries e restaurações', 'Orientações de higiene bucal individualizadas'],
+                benefits: ['Manutenção da saúde bucal a longo prazo', 'Identificação precoce de necessidades clínicas', 'Planejamento integrado com outras áreas da odontologia'],
+                faq: { q: 'Com que frequência devo realizar uma avaliação?', a: 'A periodicidade ideal é definida individualmente durante a consulta, de acordo com as necessidades clínicas de cada paciente.' }
+            },
+            {
+                id: 'harmonizacao-orofacial',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/harmonizacao-orofacial.webp',
+                title: 'Harmonização orofacial',
+                short: 'Procedimentos planejados para valorizar a harmonia facial, respeitando as proporções e as características individuais de cada paciente.',
+                whatIs: 'Área da odontologia voltada ao equilíbrio estético e funcional da face, planejada de maneira individualizada para preservar a naturalidade de cada expressão.',
+                indications: ['Busca por maior equilíbrio entre as proporções faciais', 'Cuidado estético com foco em naturalidade', 'Planejamento integrado à saúde bucal'],
+                benefits: ['Atendimento personalizado às características individuais', 'Respeito à anatomia e às expressões naturais', 'Planejamento criterioso após avaliação profissional'],
+                faq: { q: 'Os procedimentos são padronizados?', a: 'Não. Cada planejamento é individualizado, respeitando a anatomia, as proporções e os objetivos de cada paciente.' }
+            },
+            {
+                id: 'implantodontia',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/implantes-dentarios.webp',
+                title: 'Implantodontia',
+                short: 'Tratamentos voltados à reposição de dentes perdidos, buscando recuperar a função mastigatória, a estética e a qualidade de vida.',
+                whatIs: 'A Implantodontia atua na reabilitação de dentes ausentes por meio de implantes dentários, oferecendo suporte seguro para futuras próteses.',
+                indications: ['Ausência de um ou mais dentes', 'Dificuldades na mastigação por perda dentária', 'Necessidade de reabilitação oral planejada'],
+                benefits: ['Recuperação da função mastigatória', 'Apoio à estética natural do sorriso', 'Conforto e estabilidade na reabilitação oral'],
+                faq: { q: 'Todo paciente pode realizar implantes?', a: 'A indicação depende de uma avaliação clínica e de exames complementares para analisar as condições ósseas e de saúde geral.' }
+            },
+            {
+                id: 'ortodontia',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/ortodontia.webp',
+                title: 'Ortodontia',
+                short: 'Diagnóstico e tratamento das alterações de posicionamento dentário e da mordida, com planejamento individualizado.',
+                whatIs: 'A Ortodontia diagnostica, previne e trata irregularidades no posicionamento dos dentes e das arcadas, buscando equilíbrio funcional e estético.',
+                indications: ['Dentes desalinhados ou apinhados', 'Alterações na mordida', 'Acompanhamento de movimentação dentária'],
+                benefits: ['Melhora na distribuição das forças mastigatórias', 'Facilidade na higienização diária', 'Harmonia do sorriso e da oclusão'],
+                faq: { q: 'Qual é o tempo médio de tratamento?', a: 'O prazo varia de acordo com a complexidade de cada caso e é estimado após a avaliação ortodôntica.' }
+            },
+            {
+                id: 'alinhadores-transparentes',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/alinhadores-transparentes.webp',
+                title: 'Alinhadores transparentes',
+                short: 'Uma alternativa discreta e removível para a movimentação dentária, quando indicada após avaliação profissional.',
+                whatIs: 'Tratamento ortodôntico realizado por meio de placas removíveis e discretas, confeccionadas sob medida a partir de um planejamento individualizado.',
+                indications: ['Pacientes que buscam uma opção discreta', 'Casos compatíveis com movimentação via alinhadores', 'Preferência por dispositivo removível para higiene e alimentação'],
+                benefits: ['Discrição durante o uso no dia a dia', 'Possibilidade de remoção para higienização bucal', 'Conforto planejado para cada etapa'],
+                faq: { q: 'Os alinhadores substituem todos os aparelhos?', a: 'A indicação depende de avaliação clínica detalhada para verificar se os alinhadores são adequados para o seu caso.' }
+            },
+            {
+                id: 'ortopedia-dos-maxilares',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/ortopedia-dos-maxilares.webp',
+                title: 'Ortopedia dos maxilares',
+                short: 'Acompanhamento e tratamento das alterações relacionadas ao crescimento e ao desenvolvimento dos maxilares.',
+                whatIs: 'Atua no acompanhamento e na orientação do crescimento ósseo facial e dos maxilares, favorecendo um desenvolvimento equilibrado das arcadas.',
+                indications: ['Acompanhamento do crescimento dos maxilares', 'Alterações de desenvolvimento das arcadas', 'Avaliação preventiva em diferentes fases do crescimento'],
+                benefits: ['Orientação adequada do desenvolvimento ósseo', 'Prevenção de desequilíbrios futuros', 'Acompanhamento individualizado'],
+                faq: { q: 'Quando procurar uma avaliação?', a: 'O acompanhamento pode ser realizado precocemente, sempre que houver necessidade de avaliar o desenvolvimento das arcadas.' }
+            },
+            {
+                id: 'endodontia',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/endodontia.webp',
+                title: 'Endodontia',
+                short: 'Diagnóstico e tratamento das alterações que comprometem a polpa dentária, buscando preservar o dente natural sempre que possível.',
+                whatIs: 'A Endodontia cuida da parte interna do dente (polpa dentária e canais radiculares), atuando para tratar infecções e preservar a estrutura natural.',
+                indications: ['Sensibilidade acentuada ou dor dentária', 'Alterações que atingem a polpa do dente', 'Necessidade de preservação de dente comprometido'],
+                benefits: ['Preservação do dente natural sempre que possível', 'Alívio de desconfortos associados à polpa dentária', 'Manutenção da função mastigatória'],
+                faq: { q: 'O tratamento preserva o dente?', a: 'Sim, o principal objetivo da Endodontia é tratar a alteração interna e buscar a manutenção do dente natural.' }
+            },
+            {
+                id: 'cirurgia-odontologica',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/cirurgia-odontologica.webp',
+                title: 'Cirurgia odontológica',
+                short: 'Procedimentos cirúrgicos planejados de acordo com as necessidades clínicas de cada paciente.',
+                whatIs: 'Abrange intervenções cirúrgicas na cavidade oral, sempre precedidas por diagnóstico criterioso e planejamento adequado a cada caso.',
+                indications: ['Necessidades cirúrgicas identificadas em avaliação', 'Extração dentária planejada', 'Preparo para reabilitações orais'],
+                benefits: ['Planejamento individualizado e seguro', 'Acompanhamento próximo em todas as etapas', 'Cuidado integrado com a saúde bucal'],
+                faq: { q: 'Como é feito o planejamento cirúrgico?', a: 'Após avaliação clínica e solicitação dos exames necessários, nossa equipe define a conduta mais adequada.' }
+            },
+            {
+                id: 'protese-sobre-implante',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/proteses-dentarias.webp',
+                title: 'Prótese sobre implante',
+                short: 'Reabilitação oral por meio de próteses apoiadas sobre implantes dentários.',
+                whatIs: 'Etapa reabilitadora que devolve o formato, a estética e a função dos dentes por meio de estruturas protéticas fixadas ou apoiadas em implantes.',
+                indications: ['Reabilitação de um ou mais dentes sobre implantes', 'Pacientes que buscam estabilidade na mastigação', 'Finalização de tratamentos em implantodontia'],
+                benefits: ['Integração funcional e estética', 'Estabilidade durante a fala e a mastigação', 'Personalização conforme a anatomia do paciente'],
+                faq: { q: 'A prótese é feita sob medida?', a: 'Sim. Cada prótese é planejada individualmente para harmonizar com os demais dentes e a face.' }
+            },
+            {
+                id: 'protese-fixa',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/proteses-dentarias.webp',
+                title: 'Prótese fixa',
+                short: 'Tratamentos reabilitadores que buscam restaurar a função e a estética dos dentes por meio de estruturas fixas.',
+                whatIs: 'Solução protética fixa destinada a restaurar dentes comprometidos ou ausentes, devolvendo conforto e equilíbrio ao sorriso.',
+                indications: ['Reconstrução de dentes com perda estrutural', 'Reposição de dentes ausentes com apoio fixo', 'Reabilitação oral estética e funcional'],
+                benefits: ['Restauração da eficiência mastigatória', 'Estética natural e integrada', 'Segurança no uso diário'],
+                faq: { q: 'Como cuidar de uma prótese fixa?', a: 'Os cuidados envolvem higiene bucal adequada e visitas periódicas para acompanhamento profissional.' }
+            },
+            {
+                id: 'protese-removivel',
+                image: 'https://odonttovale.com.br/assets/images/tratamentos/proteses-dentarias.webp',
+                title: 'Prótese removível',
+                short: 'Alternativas personalizadas para a reposição de dentes ausentes, considerando as necessidades funcionais e estéticas de cada paciente.',
+                whatIs: 'Prótese desenvolvida sob medida que pode ser retirada para higienização, sendo uma alternativa reabilitadora para diferentes quadros clínicos.',
+                indications: ['Reposição parcial ou total de dentes ausentes', 'Pacientes que necessitam de alternativa removível', 'Reabilitação oral personalizada'],
+                benefits: ['Facilidade na remoção para limpeza', 'Personalização para conforto e adaptação', 'Recuperação de função e estética'],
+                faq: { q: 'A prótese removível requer adaptação?', a: 'Sim. Nossa equipe acompanha o processo de ajuste e adaptação para priorizar o conforto do paciente.' }
+            }
+        ];
+
+        // ==================== DATA: EQUIPE (6 Profissionais) ====================
+        const teamData = [
+            {
+                name: 'Dr. José Vitor Lins do Vale',
+                cro: 'CRO-BA 22.804',
+                photo: 'https://odonttovale.com.br/assets/images/equipe/jose-vitor/jose%20vitor.webp',
+                areas: ['Harmonização orofacial', 'Endodontia', 'Cirurgia odontológica', 'Implantodontia']
+            },
+            {
+                name: 'Dr. João Lima',
+                cro: 'CRO-BA 22.991',
+                photo: 'https://odonttovale.com.br/assets/images/equipe/joao-lima/Joa%CC%83o.webp',
+                areas: ['Implantodontia', 'Prótese sobre implante', 'Prótese fixa', 'Prótese removível']
+            },
+            {
+                name: 'Dra. Catarina Feijó',
+                cro: 'CRO-BA 31.298',
+                photo: 'https://odonttovale.com.br/assets/images/equipe/catarina-feijo/catarina.webp',
+                areas: ['Clínica geral', 'Endodontia']
+            },
+            {
+                name: 'Dra. Juliana Almeida',
+                cro: 'CRO-BA 15.067',
+                photo: 'https://odonttovale.com.br/assets/images/equipe/juliana-almeida/juliana.webp',
+                areas: ['Ortodontia e ortopedia dos maxilares', 'Alinhadores transparentes']
+            },
+            {
+                name: 'Dra. Maria Luísa Ferreira',
+                cro: 'CRO-BA 27.418',
+                photo: 'https://odonttovale.com.br/assets/images/equipe/maria-luisa-ferreira/maria%20luisa.webp',
+                areas: ['Clínica geral']
+            },
+            {
+                name: 'Dra. Jéssica Oliveira',
+                cro: 'CRO-BA 19.185',
+                photo: 'https://odonttovale.com.br/assets/images/equipe/jessica-oliveira/jessica.webp',
+                areas: ['Clínica geral', 'Harmonização orofacial']
+            }
+        ];
+
+        // ==================== DATA: AMBIENTES ESTRUTURA ====================
+        const galleryData = [
+            { label: 'Fachada', desc: 'Antares Centro de Negócios — Caminho das Árvores' },
+            { label: 'Recepção', desc: 'Ambiente pensado para acolhimento e tranquilidade' },
+            { label: 'Consultórios', desc: 'Espaços planejados para atendimento individualizado' },
+            { label: 'Equipamentos', desc: 'Recursos para diagnóstico e planejamento clínico' },
+            { label: 'Ambientes internos', desc: 'Conforto e atenção em cada detalhe' },
+            { label: 'Área de espera', desc: 'Experiência serena desde a sua chegada' }
+        ];
+
+        // ==================== DATA: PERGUNTAS FREQUENTES ====================
+        const faqData = [
+            { q: 'Como funciona a primeira avaliação?', a: 'O primeiro atendimento é destinado à compreensão das suas necessidades, avaliação da saúde bucal e planejamento das possibilidades de tratamento.' },
+            { q: 'Como saber qual tratamento é indicado para mim?', a: 'A indicação depende de uma avaliação individualizada, considerando suas necessidades clínicas e objetivos.' },
+            { q: 'Como posso agendar uma consulta?', a: 'Entre em contato com nossa equipe pelo WhatsApp para consultar os horários disponíveis e realizar seu agendamento.' },
+            { q: 'Quais são as formas de pagamento?', a: 'Nossa equipe poderá orientar você sobre as condições de pagamento disponíveis para o tratamento indicado.' },
+            { q: 'Onde fica a Vale Odontologia?', a: 'Estamos localizados no Antares Centro de Negócios, no bairro Caminho das Árvores, em Salvador.' }
+        ];
+
+        // ==================== RENDER SECTIONS ====================
+        const treatmentsGrid = document.getElementById('treatments-grid');
+        treatmentsData.forEach((t, idx) => {
+            const card = document.createElement('article');
+            card.className = 'group reveal flex flex-col justify-between';
+            card.innerHTML = `
+                <div>
+                    <div class="rounded-[1.5rem] overflow-hidden bg-mist aspect-[4/3] mb-5 border border-fog relative">
+                        <img src="${t.image}" alt="${t.title} — Vale Odontologia (Imagem ilustrativa)" class="w-full h-full object-cover editorial-photo" loading="lazy" decoding="async">
+                        <span class="absolute bottom-2.5 right-3 text-[9px] tracking-wide uppercase text-white/80 bg-black/45 backdrop-blur-sm px-2.5 py-0.5 rounded-full">Imagem ilustrativa</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] tracking-editorial uppercase text-ash mb-2">
+                        <span>/ ${String(idx + 1).padStart(2, '0')} /</span>
+                    </div>
+                    <h3 class="text-xl font-medium tracking-tight text-obsidian mb-2.5">${t.title}</h3>
+                    <p class="text-sm text-ash leading-relaxed mb-5">${t.short}</p>
+                </div>
+                <div>
+                    <button onclick="openTreatmentModal('${t.id}')" class="inline-flex items-center gap-2.5 text-xs font-medium text-obsidian border-b border-obsidian/30 hover:border-obsidian pb-1 transition-all">
+                        Saiba mais
+                        <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                    </button>
+                </div>
+            `;
+            treatmentsGrid.appendChild(card);
+        });
+
+        const teamGrid = document.getElementById('team-grid');
+        teamData.forEach((member) => {
+            const card = document.createElement('article');
+            card.className = 'group reveal flex flex-col';
+            card.innerHTML = `
+                <div class="rounded-[1.5rem] overflow-hidden bg-white aspect-[3/4] mb-5 border border-fog">
+                    <img src="${member.photo}" alt="${member.name}" class="w-full h-full object-cover object-top editorial-photo" loading="lazy" decoding="async">
+                </div>
+                <h3 class="text-lg font-medium tracking-tight text-obsidian">${member.name}</h3>
+                <p class="text-xs font-medium text-ash tracking-wide mt-1 mb-3">${member.cro}</p>
+                <ul class="space-y-1 text-xs text-ash leading-relaxed border-t border-fog pt-3">
+                    ${member.areas.map(a => `<li>· ${a}</li>`).join('')}
+                </ul>
+            `;
+            teamGrid.appendChild(card);
+        });
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        galleryData.forEach((item, idx) => {
+            const el = document.createElement('div');
+            el.className = 'reveal bg-mist rounded-[1.5rem] border border-fog p-8 flex flex-col justify-between min-h-[190px]';
+            el.innerHTML = `
+                <span class="text-[10px] tracking-editorial uppercase text-ash">/ ${String(idx + 1).padStart(2, '0')} /</span>
+                <div>
+                    <h3 class="text-xl font-medium tracking-tight text-obsidian mb-1.5">${item.label}</h3>
+                    <p class="text-xs text-ash leading-relaxed">${item.desc}</p>
+                </div>
+            `;
+            galleryGrid.appendChild(el);
+        });
+
+        const faqContainer = document.getElementById('faq-container');
+        faqData.forEach((item) => {
+            const div = document.createElement('div');
+            div.className = 'faq-item py-5';
+            div.innerHTML = `
+                <button type="button" class="w-full flex items-center justify-between gap-6 text-left focus:outline-none" aria-expanded="false">
+                    <span class="text-base sm:text-lg font-normal text-obsidian">${item.q}</span>
+                    <span class="faq-icon text-2xl font-light text-ash shrink-0">+</span>
+                </button>
+                <div class="faq-content">
+                    <div class="faq-inner">
+                        <p class="text-sm text-ash leading-relaxed pt-3 pr-8">${item.a}</p>
+                    </div>
+                </div>
+            `;
+            div.querySelector('button').addEventListener('click', () => {
+                const isOpen = div.classList.toggle('open');
+                div.querySelector('button').setAttribute('aria-expanded', isOpen);
+            });
+            faqContainer.appendChild(div);
+        });
+
+        // ==================== MODAL CONTROLLERS ====================
+        const treatmentModal = document.getElementById('treatment-modal');
+        const treatmentModalBody = document.getElementById('treatment-modal-body');
+
+        window.openTreatmentModal = function(id) {
+            const t = treatmentsData.find(x => x.id === id);
+            if (!t) return;
+            const waText = encodeURIComponent(`Olá! Gostaria de agendar uma avaliação para ${t.title} na Vale Odontologia.`);
+            treatmentModalBody.innerHTML = `
+                <p class="text-[11px] font-medium tracking-editorial uppercase text-ash mb-3">/ Tratamento /</p>
+                <h2 id="modal-title" class="text-3xl sm:text-4xl font-normal tracking-tight text-obsidian mb-6">${t.title}</h2>
+                <div class="rounded-2xl overflow-hidden bg-mist aspect-[16/9] mb-8 border border-fog relative">
+                    <img src="${t.image}" alt="${t.title} (Imagem ilustrativa)" class="w-full h-full object-cover" decoding="async">
+                    <span class="absolute bottom-3 right-3 text-[10px] tracking-wide uppercase text-white/85 bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full">Imagem ilustrativa</span>
+                </div>
+                <div class="space-y-8 text-sm leading-relaxed text-ash">
+                    <div>
+                        <h3 class="text-xs font-medium uppercase tracking-editorial text-obsidian mb-2">O que é o tratamento</h3>
+                        <p>${t.whatIs}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-mist p-6 rounded-2xl border border-fog">
+                            <h3 class="text-xs font-medium uppercase tracking-editorial text-obsidian mb-3">Principais indicações</h3>
+                            <ul class="space-y-2 text-xs sm:text-sm">${t.indications.map(i => `<li>· ${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="bg-mist p-6 rounded-2xl border border-fog">
+                            <h3 class="text-xs font-medium uppercase tracking-editorial text-obsidian mb-3">Possíveis benefícios</h3>
+                            <ul class="space-y-2 text-xs sm:text-sm">${t.benefits.map(b => `<li>· ${b}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                    <div class="border-t border-fog pt-6">
+                        <h3 class="text-xs font-medium uppercase tracking-editorial text-obsidian mb-2">Dúvida frequente</h3>
+                        <p class="font-medium text-obsidian mb-1">${t.faq.q}</p>
+                        <p>${t.faq.a}</p>
+                    </div>
+                    <div class="pt-4">
+                        <a href="https://wa.me/5571999661374?text=${waText}" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full bg-obsidian text-white hover:bg-graphite px-8 py-4 text-xs sm:text-sm font-medium transition-all">
+                            Agendar avaliação pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+            `;
+            treatmentModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        document.getElementById('close-treatment-modal').onclick = () => {
+            treatmentModal.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+        treatmentModal.onclick = (e) => { if (e.target === treatmentModal) { treatmentModal.classList.remove('active'); document.body.style.overflow = ''; } };
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox-modal');
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        document.getElementById('close-lightbox').onclick = () => { lightbox.classList.remove('active'); document.body.style.overflow = ''; };
+        lightbox.onclick = (e) => { if (e.target === lightbox) { lightbox.classList.remove('active'); document.body.style.overflow = ''; } };
+
+        // Privacy Modal
+        const privacyModal = document.getElementById('privacy-modal');
+        document.getElementById('open-privacy-btn').onclick = () => { privacyModal.classList.add('active'); document.body.style.overflow = 'hidden'; };
+        document.getElementById('close-privacy-modal').onclick = () => { privacyModal.classList.remove('active'); document.body.style.overflow = ''; };
+        privacyModal.onclick = (e) => { if (e.target === privacyModal) { privacyModal.classList.remove('active'); document.body.style.overflow = ''; } };
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.onclick = () => mobileMenu.classList.toggle('hidden');
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Subtle scroll reveal observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
